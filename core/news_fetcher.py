@@ -1,9 +1,17 @@
 """AI 뉴스 RSS 피드에서 최신 기사를 가져온다."""
 
+import re
 import random
 import xml.etree.ElementTree as ET
 from urllib.request import urlopen, Request
 from urllib.error import URLError
+
+
+def _strip_html(text: str) -> str:
+    text = re.sub(r"<[^>]+>", "", text)
+    text = re.sub(r"&[a-zA-Z]+;", " ", text)
+    text = re.sub(r"&#\d+;", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
 
 _RSS_FEEDS = [
     "https://news.google.com/rss/search?q=AI+%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5&hl=ko&gl=KR&ceid=KR:ko",
@@ -62,13 +70,13 @@ def _parse_rss(url: str, timeout: int = 5) -> list[dict]:
         with urlopen(req, timeout=timeout) as resp:
             tree = ET.parse(resp)
         for item in tree.findall(".//item"):
-            title = item.findtext("title", "").strip()
-            desc = item.findtext("description", "").strip()
-            source = item.findtext("source", "").strip()
-            if title:
+            title = _strip_html(item.findtext("title", ""))
+            desc = _strip_html(item.findtext("description", ""))
+            source = _strip_html(item.findtext("source", ""))
+            if title and len(title) > 5:
                 articles.append({
                     "title": title,
-                    "description": desc or title,
+                    "description": desc if desc and len(desc) > 10 else title,
                     "source": source or "Google News",
                 })
     except (URLError, ET.ParseError, OSError):

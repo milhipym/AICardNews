@@ -30,7 +30,35 @@ _STAT_POOL = [
     {"stat": "2.5배", "caption": "AI 도입 기업의 생산성이\n미도입 기업 대비 2.5배 높습니다.", "source": "McKinsey, 2025"},
     {"stat": "45%", "caption": "개발자의 45%가 이미\nAI 코딩 도구를 업무에 사용 중입니다.", "source": "Stack Overflow, 2025"},
     {"stat": "1,000만", "caption": "전 세계 1,000만 명 이상이\n매일 ChatGPT를 사용하고 있습니다.", "source": "OpenAI, 2025"},
-    {"stat": "3.4조", "caption": "AI 산업이 창출할\n글로벌 경제 가치는 3.4조 달러입니다.", "source": "PwC, 2025"},
+    {"stat": "3.4조$", "caption": "AI 산업이 창출할\n글로벌 경제 가치는 3.4조 달러입니다.", "source": "PwC, 2025"},
+]
+
+_LIST_ITEMS_POOL = [
+    [
+        {"title": "기술 생태계 재편", "desc": "기존 산업 구조가 빠르게 변화하고 있습니다"},
+        {"title": "일자리 지형 변화", "desc": "새로운 직종 등장, 기존 업무 자동화 가속"},
+        {"title": "투자 기회 포착", "desc": "관련 기업과 기술에 대한 관심이 급증 중"},
+    ],
+    [
+        {"title": "비용 절감 효과", "desc": "업무 자동화로 운영비 30~50% 절감 가능"},
+        {"title": "생산성 혁신", "desc": "반복 작업에서 해방, 창의적 업무에 집중"},
+        {"title": "경쟁력 차이", "desc": "AI 도입 기업 vs 미도입 기업 격차 확대"},
+    ],
+    [
+        {"title": "글로벌 규제 동향", "desc": "각국 정부의 AI 법안이 시장에 직접 영향"},
+        {"title": "데이터 보안 이슈", "desc": "AI 활용 확대에 따른 개인정보 보호 중요성"},
+        {"title": "윤리적 과제", "desc": "편향성, 투명성, 책임 소재에 대한 논의 필수"},
+    ],
+    [
+        {"title": "소비자 행동 변화", "desc": "AI 추천 시스템이 구매 결정을 좌우"},
+        {"title": "콘텐츠 혁명", "desc": "생성형 AI로 콘텐츠 제작 비용 90% 감소"},
+        {"title": "맞춤화 시대", "desc": "개인별 최적화된 서비스가 표준이 되는 중"},
+    ],
+    [
+        {"title": "스타트업 기회", "desc": "AI 기반 창업이 역대 최고 수준으로 증가"},
+        {"title": "대기업 전략 전환", "desc": "모든 산업에서 AI-First 전략을 채택 중"},
+        {"title": "인재 시장 과열", "desc": "AI 전문 인력 수요가 공급의 3배를 초과"},
+    ],
 ]
 
 
@@ -41,9 +69,10 @@ def _build_slides(article: dict, theme: str) -> list[dict]:
 
     hook_text = random.choice(_HOOK_PATTERNS)(title)
     stat_data = random.choice(_STAT_POOL)
+    list_items = random.choice(_LIST_ITEMS_POOL)
 
     words = title.split()
-    short_title = " ".join(words[:6]) + ("..." if len(words) > 6 else "")
+    short_title = " ".join(words[:7]) + ("..." if len(words) > 7 else "")
 
     return [
         {
@@ -51,7 +80,7 @@ def _build_slides(article: dict, theme: str) -> list[dict]:
             "slide": "hook",
             "data": {
                 "theme": theme,
-                "category": "AI 뉴스",
+                "category": "AI NEWS",
                 "hook": hook_text,
                 "subtitle": short_title,
             },
@@ -62,7 +91,7 @@ def _build_slides(article: dict, theme: str) -> list[dict]:
             "data": {
                 "theme": theme,
                 "title": short_title,
-                "body": desc[:120] if len(desc) > 120 else desc,
+                "body": desc[:150] if len(desc) > 150 else desc,
                 "quote": f"— {source}",
             },
         },
@@ -71,12 +100,8 @@ def _build_slides(article: dict, theme: str) -> list[dict]:
             "slide": "list",
             "data": {
                 "theme": theme,
-                "title": "이 뉴스가 중요한 이유",
-                "items": [
-                    "산업 전반에 미치는 파급력이 큼",
-                    "우리 일상과 직결되는 변화",
-                    "지금 알아야 기회를 잡을 수 있음",
-                ],
+                "title": "왜 주목해야 할까?",
+                "items": list_items,
             },
         },
         {
@@ -109,7 +134,7 @@ def main():
 
     theme = random.choice(list(THEMES.keys()))
 
-    print(f"[뉴스 검색 중...]")
+    print("[뉴스 검색 중...]")
     articles = fetch_ai_news(count=1)
     article = articles[0]
 
